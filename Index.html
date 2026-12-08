@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gods</title>
+<style>
+body {
+  background-color: gold;
+  color: white;
+  text-align: center;
+}
+button {
+  background-color: blue;
+}
+button {
+  padding: 12px 25px;
+}
+button:hover {
+  background-color: gold;
+}
+#introScreen {
+  display: none;
+}
+#godScreen {
+  display: none;
+}
+#gameArea {
+  display: none;
+}
+</style>
+
+</head>
+<body>
+<audio id="backgroundMusic" loop>
+<source src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/main/gods%20game%20.m4a" type="audio/mp4">
+</audio>
+<section id="titleScreen">
+
+<h1>Gods</h1>
+
+<p>Alas a new god, its about time!</p>
+
+<button id="playButton">PLAY</button>
+
+</section>
+
+<section id="introScreen">
+<img src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled%2012-06-2026%2005-49-05.png" alt="My game world">
+<h1>This is the beginning of a new world</h1>
+
+<button id="continueButton">CONTINUE</button>
+
+</section>
+<section id="godScreen">
+
+<h1>Choose Your God</h1>
+
+<p>Your destiny begins with a choice.</p>
+
+<button id="fireGod">God of Fire</button>
+
+<button id="waterGod">God of Water</button>
+
+<button id="earthGod">God of Earth</button>
+
+<button id="windGod">God of Wind</button>
+
+</section>
+<section id="characterScreen" style="display:none;">
+
+<h1>Create Your Character</h1>
+
+<p>Choose your character.</p>
+
+<button id="maleButton">Male</button>
+
+<button id="femaleButton">Female</button>
+
+</section>
+<section id="confirmScreen" style="display:none;">
+
+<h1>Your Destiny Awaits</h1>
+
+<p>Your chosen god:</p>
+<h2 id="chosenGodText"></h2>
+
+<p>Your character:</p>
+<h2 id="chosenGenderText"></h2>
+
+<button id="enterWorldButton">ENTER THE WORLD</button>
+
+</section>
+<section id="missionScreen" style="display:none;">
+
+<h1>MISSION 1</h1>
+
+<h2>THE AWAKENING</h2>
+
+<p>Your journey begins in an unfamiliar world.</p>
+
+<p>Mission Objective:</p>
+
+<p>Explore your surroundings and collect energy orbs and crystals.Protect your shelter.</p>
+
+<button id="startMissionButton">START MISSION</button>
+
+</section>
+<section id="gameArea">
+
+<h1>THE AWAKENING</h1>
+
+<p>Energy: <span id="energy">0</span></p>
+
+<div id="forest">
+<div id="player">🧍</div>
+<div class="orb">🪨</div>
+<div class="crystals">💎</div>
+</div>
+<p>Orbs: <span id="orbCount">0</span></p>
+<p>Crystals: <span id="crystalCount">0</span></p>
+</section>
+<script>
+let playButton = document.getElementById("playButton");
+
+playButton.addEventListener("click", function() {
+  let titleScreen = document.getElementById("titleScreen");
+  let introScreen = document.getElementById("introScreen");
+
+  titleScreen.style.display = "none";
+  introScreen.style.display = "block";
+  let backgroundMusic = document.getElementById("backgroundMusic");
+  backgroundMusic.play();
+});
+
+let continueButton = document.getElementById("continueButton");
+continueButton.addEventListener("click", function() {
+
+  let introScreen = document.getElementById("introScreen");
+  let godScreen = document.getElementById("godScreen");
+
+  introScreen.style.display = "none";
+  godScreen.style.display = "block";
+
+});
+let selectedGod = "";
+document.getElementById("fireGod").addEventListener("click", function() {
+  selectedGod = "Fire";
+  let godScreen = document.getElementById("godScreen");
+  let characterScreen = document.getElementById("characterScreen");
+
+  godScreen.style.display = "none";
+  characterScreen.style.display = "block";
+});
+document.getElementById("waterGod").addEventListener("click", function() {
+  selectedGod = "Water";
+  let godScreen = document.getElementById("godScreen");
+  let characterScreen = document.getElementById("characterScreen");
+
+  godScreen.style.display = "none";
+  characterScreen.style.display = "block";
+});
+
+document.getElementById("earthGod").addEventListener("click", function() {
+  selectedGod = "Earth";
+  let godScreen = document.getElementById("godScreen");
+  let characterScreen = document.getElementById("characterScreen");
+
+  godScreen.style.display = "none";
+  characterScreen.style.display = "block";
+});
+
+document.getElementById("windGod").addEventListener("click", function() {
+  selectedGod = "Wind";
+  let godScreen = document.getElementById("godScreen");
+  let characterScreen = document.getElementById("characterScreen");
+
+  godScreen.style.display = "none";
+  characterScreen.style.display = "block";
+});
+
+let selectedGender = "";
+
+document.getElementById("maleButton").addEventListener("click", function() {
+  selectedGender = "Male";
+
+  let characterScreen = document.getElementById("characterScreen");
+  let confirmScreen = document.getElementById("confirmScreen");
+
+  characterScreen.style.display = "none";
+  confirmScreen.style.display = "block";
+
+  document.getElementById("chosenGodText").textContent = selectedGod;
+  document.getElementById("chosenGenderText").textContent = selectedGender;
+});
+
+document.getElementById("femaleButton").addEventListener("click", function() {
+  selectedGender = "Female";
+
+  let characterScreen = document.getElementById("characterScreen");
+  let confirmScreen = document.getElementById("confirmScreen");
+
+  characterScreen.style.display = "none";
+  confirmScreen.style.display = "block";
+
+  document.getElementById("chosenGodText").textContent = selectedGod;
+  document.getElementById("chosenGenderText").textContent = selectedGender;
+});
+
+let confirmScreen= document.getElementById("confirmScreen");
+let missionScreen= document.getElementById("missionScreen");
+
+
+let enterButton = document.getElementById("enterWorldButton");
+enterButton.addEventListener("click", function() {
+  confirmScreen.style.display = "none";
+  missionScreen.style.display = "block";
+
+  let backgroundMusic = document.getElementById("backgroundMusic");
+  backgroundMusic.pause();
+  backgroundMusic.currentTime = 0;
+});
+
+let startButton = document.getElementById("startMissionButton");
+
+startButton.addEventListener("click", function() {
+  let gameArea = document.getElementById("gameArea");
+  missionScreen.style.display = "none";
+  gameArea.style.display = "block";
+
+
+});
+</script>
+
+</body>
+           </html>
+           
