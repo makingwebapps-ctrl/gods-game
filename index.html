@@ -26,6 +26,10 @@ button:hover {
 #gameArea {
   display: none;
 }
+#registrationScreen {
+display: none
+}
+
 </style>
 
 </head>
@@ -118,6 +122,22 @@ button:hover {
 <p>Orbs: <span id="orbCount">0</span></p>
 <p>Crystals: <span id="crystalCount">0</span></p>
 </section>
+<section id="registrationScreen">
+  <h1>CREATE YOUR PLAYER</h1>
+
+  <p>Choose your player name.</p>
+
+  <input type="text" id="playerName"
+         placeholder="Enter username">
+
+  <button id="createPlayerButton">
+    CREATE PLAYER
+  </button>
+
+  <p id="playerIdDisplay"></p>
+  <p id="usernameDisplay"></p>
+</section>
+
 <script>
 let playButton = document.getElementById("playButton");
 
@@ -126,7 +146,9 @@ playButton.addEventListener("click", function() {
   let introScreen = document.getElementById("introScreen");
 
   titleScreen.style.display = "none";
-  introScreen.style.display = "block";
+  let registrationScreen = document.getElementById("registrationScreen");
+registrationScreen.style.display = "block";
+
   let backgroundMusic = document.getElementById("backgroundMusic");
   backgroundMusic.play();
 });
@@ -225,10 +247,26 @@ startButton.addEventListener("click", function() {
   let gameArea = document.getElementById("gameArea");
   missionScreen.style.display = "none";
   gameArea.style.display = "block";
+});
 
+document.getElementById("createPlayerButton").addEventListener("click", function() {
+let playerName = document.getElementById("playerName").value.trim();
 
+if (playerName === "") {
+  alert("Please enter a username!");
+}
+
+else {
+let username = playerName;
+let playerID = crypto.randomUUID();
+document.getElementById("playerIdDisplay").textContent = playerID;
+document.getElementById("usernameDisplay").textContent = username;
+let registrationScreen = document.getElementById("registrationScreen");
+let introScreen = document.getElementById("introScreen");
+registrationScreen.style.display = "none";
+introScreen.style.display = "block";
+}
 });
 </script>
-
 </body>
 </html>
