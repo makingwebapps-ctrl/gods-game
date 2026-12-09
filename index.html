@@ -180,6 +180,13 @@ width="180"
 </div>  <div class="orb">🟠</div>  
 <div class="crystals">💎</div>  
 </div>  
+<div id="controls">
+  <button id="up">↑</button>
+  <br>
+  <button id="left">←</button>
+  <button id="down">↓</button>
+  <button id="right">→</button>
+</div>
 </div>  <p>Orbs: <span id="orbCount">0</span></p>  
 <p>Crystals: <span id="crystalCount">0</span></p>  
 </section>  
@@ -320,5 +327,37 @@ registrationScreen.style.display = "none";
 introScreen.style.display = "block";  
 }   
 });  
-</script>  </body>  
+
+let player = document.getElementById("player");
+
+let playerX = 250;
+let playerY = 200;
+
+document.getElementById("right").addEventListener("click", function() {
+  playerX += 5;
+  player.style.left = playerX + "px";
+});
+
+
+document.getElementById("left").addEventListener("click", function() {
+  playerX -= 5;
+  player.style.left = playerX + "px";
+});
+
+
+
+document.getElementById("up").addEventListener("click", function() {
+  playerY -= 5;
+  player.style.top = playerY + "px";
+});
+
+
+
+document.getElementById("down").addEventListener("click", function() {
+  playerY += 5;
+  player.style.top = playerY + "px";
+});
+
+</script>  
+</body>  
 </html>
