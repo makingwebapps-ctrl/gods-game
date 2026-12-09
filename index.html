@@ -1,72 +1,120 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Gods</title>
-<style>
-body {
-  background-color: gold;
-  color: white;
-  text-align: center;
+<!DOCTYPE html>  <html>  
+<head>  
+<title>Gods</title>  
+<style>  
+body {  
+  background-color: gold;  
+  color: white;  
+  text-align: center;  
+}  
+button {  
+  background-color: blue;  
+}  
+button {  
+  padding: 12px 25px;  
+}  
+button:hover {  
+  background-color: gold;  
+}  
+#introScreen {  
+  display: none;  
+}  
+#godScreen {  
+  display: none;  
+}  
+#gameArea {  
+  display: none;  
+}  
+#registrationScreen {  
+display: none  
+}  
+#forest {  
+  width: 500px;  
+  height: 400px;  
+  border: 3px solid white;  
+  position: relative;  
+  margin: auto;  
+  overflow: hidden; 
+  }
+  
+#forestOne {
+width: 500px;
+height: 400px;
+position: absolute;
+top: 0;
+left: 0;
+background-image: url("https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/IMG_ae005138-c78b-4a07-b257-198ce178d91a.png");
+background-size: cover;
+background-position: center;
 }
-button {
-  background-color: blue;
-}
-button {
-  padding: 12px 25px;
-}
-button:hover {
-  background-color: gold;
-}
-#introScreen {
-  display: none;
-}
-#godScreen {
-  display: none;
-}
-#gameArea {
-  display: none;
-}
-#registrationScreen {
-display: none
+#world{
+width: 1000px;
+height: 400px;
+position: relative;
 }
 
-</style>
+#forestTwo {
+width:500px;
+height: 400px;
+position: absolute;
+top: 0;
+left: 500px;
+background-image: url("https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/IMG_5b19fb35-f9ab-4dc6-9b3a-5ffc9bbd0f87.jpg");
+background-size: cover;
+background-position: center;
 
-</head>
-<body>
-<audio id="backgroundMusic" loop>
-<source src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/main/gods%20game%20.m4a" type="audio/mp4">
-</audio>
-<section id="titleScreen">
+}
+#player {
+  position: absolute;
+  left: 250px;
+  top: 200px;
+  transform: translate(-50%, -50%);
+  animation: float 2s ease-in-out infinite;
+}
 
-<h1>Gods</h1>
+@keyframes float {
+  0% {
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
 
-<p>Alas a new god, its about time!</p>
+  25% {
+    transform: translate(-50%, -50%) translateY(-5px) scale(1.015);
+  }
 
-<button id="playButton">PLAY</button>
+  50% {
+    transform: translate(-50%, -50%) translateY(-10px) scale(1.03);
+  }
 
-</section>
+  75% {
+    transform: translate(-50%, -50%) translateY(-5px) scale(1.015);
+  }
 
-<section id="introScreen">
-<img src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled%2012-06-2026%2005-49-05.png" alt="My game world">
-<h1>This is the beginning of a new world</h1>
+  100% {
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
+}
 
-<button id="continueButton">CONTINUE</button>
 
-</section>
-<section id="godScreen">
+</style>  </head>  
+<body>  
+<audio id="backgroundMusic" loop>  
+<source src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/main/gods%20game%20.m4a" type="audio/mp4">  
+</audio>  
+<section id="titleScreen">  <h1>Gods</h1>  <p>Alas a new god, its about time!</p>  <button id="playButton">PLAY</button>
 
-<h1>Choose Your God</h1>
+</section>  <section id="introScreen">  
+<img src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled42_20261208153107.png" alt="My game world">  
+<h1>This is the beginning of a new world</h1>  <button id="continueButton">CONTINUE</button>
 
-<p>Your destiny begins with a choice.</p>
-
-<button id="fireGod">God of Fire</button>
+</section>  
+<section id="godScreen">  <h1>Choose Your God</h1>  <p>Your destiny begins with a choice.</p>  <button id="fireGod">God of Fire</button>
 
 <img
-  src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled41_20261208150317.png"
-  alt="Fire God"
-  width="180"
->
+src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled41_20261208150317.png"
+alt="Fire God"
+width="180"
+
+> 
 
 <button id="waterGod">God of Water</button>
 
@@ -74,212 +122,174 @@ display: none
 
 <button id="windGod">God of Wind</button>
 
-</section>
-<section id="characterScreen" style="display:none;">
-
-<h1>Create Your Character</h1>
-
-<p>Choose your character.</p>
-
-<button id="maleButton">Male</button>
+</section>  
+<section id="characterScreen" style="display:none;">  <h1>Create Your Character</h1>  <p>Choose your character.</p>  <button id="maleButton">Male</button>
 
 <button id="femaleButton">Female</button>
 
-</section>
-<section id="confirmScreen" style="display:none;">
+</section>  
+<section id="confirmScreen" style="display:none;">  <h1>Your Destiny Awaits</h1>  <p>Your chosen god:</p>  
+<h2 id="chosenGodText"></h2>  <p>Your character:</p>  
+<h2 id="chosenGenderText"></h2>  <button id="enterWorldButton">ENTER THE WORLD</button>
 
-<h1>Your Destiny Awaits</h1>
+</section>  
+<section id="missionScreen" style="display:none;">  <h1>MISSION 1</h1>  <h2>THE AWAKENING</h2>  <p>Your journey begins in an unfamiliar world.</p>  <p>Mission Objective:</p>  <p>Explore your surroundings and collect energy orbs and crystals.Protect your shelter.</p>  <button id="startMissionButton">START MISSION</button>
 
-<p>Your chosen god:</p>
-<h2 id="chosenGodText"></h2>
-
-<p>Your character:</p>
-<h2 id="chosenGenderText"></h2>
-
-<button id="enterWorldButton">ENTER THE WORLD</button>
-
-</section>
-<section id="missionScreen" style="display:none;">
-
-<h1>MISSION 1</h1>
-
-<h2>THE AWAKENING</h2>
-
-<p>Your journey begins in an unfamiliar world.</p>
-
-<p>Mission Objective:</p>
-
-<p>Explore your surroundings and collect energy orbs and crystals.Protect your shelter.</p>
-
-<button id="startMissionButton">START MISSION</button>
-
-</section>
-<section id="gameArea">
-
-<h1>THE AWAKENING</h1>
-
-<p>Energy: <span id="energy">0</span></p>
-
-<div id="forest">
-<div id="player">
-  <img
-    src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled41_20261208150317.png"
-    alt="Fire God"
-    width="80"
-  >
-</div>
-
-<div class="orb">🪨</div>
-<div class="crystals">💎</div>
-</div>
-<p>Orbs: <span id="orbCount">10</span></p>
-<p>Crystals: <span id="crystalCount">5</span></p>
-</section>
-<section id="registrationScreen">
-  <h1>CREATE YOUR PLAYER</h1>
-
-  <p>Choose your player name.</p>
-
-  <input type="text" id="playerName"
-         placeholder="Enter username">
-
-  <button id="createPlayerButton">
-    CREATE PLAYER
-  </button>
-
-  <p id="playerIdDisplay"></p>
-  <p id="usernameDisplay"></p>
-</section>
-
-<script>
-let playButton = document.getElementById("playButton");
-
-playButton.addEventListener("click", function() {
-  let titleScreen = document.getElementById("titleScreen");
-  let introScreen = document.getElementById("introScreen");
-
-  titleScreen.style.display = "none";
-  let registrationScreen = document.getElementById("registrationScreen");
-registrationScreen.style.display = "block";
-
-  let backgroundMusic = document.getElementById("backgroundMusic");
-  backgroundMusic.play();
-});
-
-let continueButton = document.getElementById("continueButton");
-continueButton.addEventListener("click", function() {
-
-  let introScreen = document.getElementById("introScreen");
-  let godScreen = document.getElementById("godScreen");
-
-  introScreen.style.display = "none";
-  godScreen.style.display = "block";
-
-});
-let selectedGod = "";
-document.getElementById("fireGod").addEventListener("click", function() {
-  selectedGod = "Fire";
-  let godScreen = document.getElementById("godScreen");
-  let characterScreen = document.getElementById("characterScreen");
-
-  godScreen.style.display = "none";
-  characterScreen.style.display = "block";
-});
-document.getElementById("waterGod").addEventListener("click", function() {
-  selectedGod = "Water";
-  let godScreen = document.getElementById("godScreen");
-  let characterScreen = document.getElementById("characterScreen");
-
-  godScreen.style.display = "none";
-  characterScreen.style.display = "block";
-});
-
-document.getElementById("earthGod").addEventListener("click", function() {
-  selectedGod = "Earth";
-  let godScreen = document.getElementById("godScreen");
-  let characterScreen = document.getElementById("characterScreen");
-
-  godScreen.style.display = "none";
-  characterScreen.style.display = "block";
-});
-
-document.getElementById("windGod").addEventListener("click", function() {
-  selectedGod = "Wind";
-  let godScreen = document.getElementById("godScreen");
-  let characterScreen = document.getElementById("characterScreen");
-
-  godScreen.style.display = "none";
-  characterScreen.style.display = "block";
-});
-
-let selectedGender = "";
-
-document.getElementById("maleButton").addEventListener("click", function() {
-  selectedGender = "Male";
-
-  let characterScreen = document.getElementById("characterScreen");
-  let confirmScreen = document.getElementById("confirmScreen");
-
-  characterScreen.style.display = "none";
-  confirmScreen.style.display = "block";
-
-  document.getElementById("chosenGodText").textContent = selectedGod;
-  document.getElementById("chosenGenderText").textContent = selectedGender;
-});
-
-document.getElementById("femaleButton").addEventListener("click", function() {
-  selectedGender = "Female";
-
-  let characterScreen = document.getElementById("characterScreen");
-  let confirmScreen = document.getElementById("confirmScreen");
-
-  characterScreen.style.display = "none";
-  confirmScreen.style.display = "block";
-
-  document.getElementById("chosenGodText").textContent = selectedGod;
-  document.getElementById("chosenGenderText").textContent = selectedGender;
-});
-
-let confirmScreen= document.getElementById("confirmScreen");
-let missionScreen= document.getElementById("missionScreen");
+</section>  
+<section id="gameArea">  <h1>THE AWAKENING</h1>  <p>Energy: <span id="energy">0</span></p>  <div id="forest">  
+  <div id="world">  <div id="forestOne"></div>  
 
 
-let enterButton = document.getElementById("enterWorldButton");
-enterButton.addEventListener("click", function() {
-  confirmScreen.style.display = "none";
-  missionScreen.style.display = "block";
+<div id="forestTwo"></div>
 
-  let backgroundMusic = document.getElementById("backgroundMusic");
-  backgroundMusic.pause();
-  backgroundMusic.currentTime = 0;
-});
+<div id="player">  
+  <img  
+    src="https://raw.githubusercontent.com/makingwebapps-ctrl/gods-game/refs/heads/main/Untitled41_20261208150317.png"  
+    alt="Fire God"  
+    width="80"  
+  >  
+</div>  <div class="orb">🟠</div>  
+<div class="crystals">💎</div>  
+</div>  
+</div>  <p>Orbs: <span id="orbCount">0</span></p>  
+<p>Crystals: <span id="crystalCount">0</span></p>  
+</section>  
+<section id="registrationScreen">  
+  <h1>CREATE YOUR PLAYER</h1>    <p>Choose your player name.</p>  <input type="text" id="playerName"  
+placeholder="Enter username">
 
-let startButton = document.getElementById("startMissionButton");
-
-startButton.addEventListener("click", function() {
-  let gameArea = document.getElementById("gameArea");
-  missionScreen.style.display = "none";
-  gameArea.style.display = "block";
-});
-
-document.getElementById("createPlayerButton").addEventListener("click", function() {
-let playerName = document.getElementById("playerName").value.trim();
-
-if (playerName === "") {
-  alert("Please enter a username!");
-}
-
-else {
-let username = playerName;
-let playerID = crypto.randomUUID();
-document.getElementById("playerIdDisplay").textContent = playerID;
-document.getElementById("usernameDisplay").textContent = username;
-let registrationScreen = document.getElementById("registrationScreen");
-let introScreen = document.getElementById("introScreen");
-registrationScreen.style.display = "none";
-introScreen.style.display = "block";
-} 
-});
-</script>
-</body>
+  <button id="createPlayerButton">  
+    CREATE PLAYER  
+  </button>    <p id="playerIdDisplay"></p>  
+  <p id="usernameDisplay"></p>  
+</section>  <script>  
+let playButton = document.getElementById("playButton");  
+  
+playButton.addEventListener("click", function() {  
+  let titleScreen = document.getElementById("titleScreen");  
+  let introScreen = document.getElementById("introScreen");  
+  
+  titleScreen.style.display = "none";  
+  let registrationScreen = document.getElementById("registrationScreen");  
+registrationScreen.style.display = "block";  
+  
+  let backgroundMusic = document.getElementById("backgroundMusic");  
+  backgroundMusic.play();  
+});  
+  
+let continueButton = document.getElementById("continueButton");  
+continueButton.addEventListener("click", function() {  
+  
+  let introScreen = document.getElementById("introScreen");  
+  let godScreen = document.getElementById("godScreen");  
+  
+  introScreen.style.display = "none";  
+  godScreen.style.display = "block";  
+  
+});  
+let selectedGod = "";  
+document.getElementById("fireGod").addEventListener("click", function() {  
+  selectedGod = "Fire";  
+  let godScreen = document.getElementById("godScreen");  
+  let characterScreen = document.getElementById("characterScreen");  
+  
+  godScreen.style.display = "none";  
+  characterScreen.style.display = "block";  
+});  
+document.getElementById("waterGod").addEventListener("click", function() {  
+  selectedGod = "Water";  
+  let godScreen = document.getElementById("godScreen");  
+  let characterScreen = document.getElementById("characterScreen");  
+  
+  godScreen.style.display = "none";  
+  characterScreen.style.display = "block";  
+});  
+  
+document.getElementById("earthGod").addEventListener("click", function() {  
+  selectedGod = "Earth";  
+  let godScreen = document.getElementById("godScreen");  
+  let characterScreen = document.getElementById("characterScreen");  
+  
+  godScreen.style.display = "none";  
+  characterScreen.style.display = "block";  
+});  
+  
+document.getElementById("windGod").addEventListener("click", function() {  
+  selectedGod = "Wind";  
+  let godScreen = document.getElementById("godScreen");  
+  let characterScreen = document.getElementById("characterScreen");  
+  
+  godScreen.style.display = "none";  
+  characterScreen.style.display = "block";  
+});  
+  
+let selectedGender = "";  
+  
+document.getElementById("maleButton").addEventListener("click", function() {  
+  selectedGender = "Male";  
+  
+  let characterScreen = document.getElementById("characterScreen");  
+  let confirmScreen = document.getElementById("confirmScreen");  
+  
+  characterScreen.style.display = "none";  
+  confirmScreen.style.display = "block";  
+  
+  document.getElementById("chosenGodText").textContent = selectedGod;  
+  document.getElementById("chosenGenderText").textContent = selectedGender;  
+});  
+  
+document.getElementById("femaleButton").addEventListener("click", function() {  
+  selectedGender = "Female";  
+  
+  let characterScreen = document.getElementById("characterScreen");  
+  let confirmScreen = document.getElementById("confirmScreen");  
+  
+  characterScreen.style.display = "none";  
+  confirmScreen.style.display = "block";  
+  
+  document.getElementById("chosenGodText").textContent = selectedGod;  
+  document.getElementById("chosenGenderText").textContent = selectedGender;  
+});  
+  
+let confirmScreen= document.getElementById("confirmScreen");  
+let missionScreen= document.getElementById("missionScreen");  
+  
+  
+let enterButton = document.getElementById("enterWorldButton");  
+enterButton.addEventListener("click", function() {  
+  confirmScreen.style.display = "none";  
+  missionScreen.style.display = "block";  
+  
+  let backgroundMusic = document.getElementById("backgroundMusic");  
+  backgroundMusic.pause();  
+  backgroundMusic.currentTime = 0;  
+});  
+  
+let startButton = document.getElementById("startMissionButton");  
+  
+startButton.addEventListener("click", function() {  
+  let gameArea = document.getElementById("gameArea");  
+  missionScreen.style.display = "none";  
+  gameArea.style.display = "block";  
+});  
+  
+document.getElementById("createPlayerButton").addEventListener("click", function() {  
+let playerName = document.getElementById("playerName").value.trim();  
+  
+if (playerName === "") {  
+  alert("Please enter a username!");  
+}  
+  
+else {  
+let username = playerName;  
+let playerID = crypto.randomUUID();  
+document.getElementById("playerIdDisplay").textContent = playerID;  
+document.getElementById("usernameDisplay").textContent = username;  
+let registrationScreen = document.getElementById("registrationScreen");  
+let introScreen = document.getElementById("introScreen");  
+registrationScreen.style.display = "none";  
+introScreen.style.display = "block";  
+}   
+});  
+</script>  </body>  
 </html>
